@@ -1,0 +1,475 @@
+ @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+        :root {
+            --bloom-duration: 4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #41ab5d 0%, #e5f5e0 50%, #fff8f0 100%);
+            font-family: 'Raleway', sans-serif;
+
+            position: relative;
+        }
+
+        /* Subtle background floating petals */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.6) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.6) 0%, transparent 50%);
+            pointer-events: none;
+            animation: floatPetals 25s linear infinite;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .title {
+            font-size: 2.8rem;
+            color: #4a5d4f;
+            text-shadow: 0 4px 15px rgba(74, 93, 79, 0.2);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #8a9a8f;
+            margin-bottom: 10px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .bouquet-container {
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 20px 30px rgba(74, 93, 79, 0.25));
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        svg {
+            width: 700px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Bouquet sway animation - gentle movement of the entire bouquet */
+        .sway-group {
+            transform-origin: 410px 570px;
+            animation: sway 5s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2.5deg); }
+            30% { transform: rotate(2.5deg); }
+        }
+
+        /* Blooming animation for petals */
+        .petal {
+            transform-origin: 0 0;
+            animation: bloom var(--bloom-duration) cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: rotate(var(--rot)) scale(0.08);
+                opacity: 0.3;
+            }
+            25% {
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(var(--rot)) scale(1);
+            }
+        }
+
+        /* Stamen gentle pulse after bloom */
+        .stamen {
+            animation: stamenPulse 2.5s ease-in-out infinite alternate;
+            transform-origin: 0 0;
+        }
+
+        @keyframes stamenPulse {
+            from { transform: scale(0.95); }
+            to { transform: scale(1.08); }
+        }
+
+        /* Leaf subtle movement */
+        .leaf {
+            animation: leafSway 6s ease-in-out infinite;
+            transform-origin: 50% 80%;
+        }
+
+        @keyframes leafSway {
+            0%, 100% { transform: rotate(-8deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        .vase {
+            animation: vaseBob 8s ease-in-out infinite;
+        }
+
+        @keyframes vaseBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        .controls {
+            margin-top: 25px;
+            z-index: 2;
+            position: relative;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            background: #4a5d4f;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(74, 93, 79, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        button:hover {
+            background: #5f7765;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(74, 93, 79, 0.4);
+        }
+
+        .info {
+            font-size: 0.95rem;
+            color: #8a9a8f;
+            max-width: 420px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        @keyframes floatPetals {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(10px, -10px); }
+            50% { transform: translate(0, -20px); }
+            75% { transform: translate(-10px, -10px); }
+            100% { transform: translate(0, 0); }
+        }
+  .text {
+      font-size: 10px;
+      color: #000;
+      text-shadow: 0 4px 15px rgba(74, 93, 79, 0.2);
+      margin-top: 20px; 
+      padding: 30px; 
+      text-align: center;
+  }
+
+  .text2{
+    font-family: 'Playfair Display', 'Georgia', serif;
+    color: #000;
+    margin-top: 20px; 
+    padding: 30px;
+    text-align: center;
+
+  }
+
+    .gallerytxt {
+      font-size: 42px;
+      font-style: italic;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .prgh {
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: #000;
+    }
+
+.music-player {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 85px;
+      background: linear-gradient(135deg, #1a1a1a, #2c2c2c);
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      border-bottom: 1px solid #444;
+    }
+
+    .album-art {
+      width: 65px;
+      height: 65px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-right: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+    }
+
+    .album-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .song-info {
+      flex: 1;
+      min-width: 200px;
+      font-style: raleway, sans-serif;
+    }
+
+    .song-title {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .artist {
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      max-width: 550px;
+      flex: 1;
+    }
+
+    .control-btn {
+      background: none;
+      border: none;
+      color: #ddd;
+      font-size: 26px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .control-btn:hover {
+      color: #1db954;
+      transform: scale(1.1);
+    }
+
+    .play-btn {
+      font-size: 32px;
+      color: white;
+    }
+
+    .progress-container {
+      flex: 1;
+      margin: 0 15px;
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: #555;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: #1db954;
+      border-radius: 10px;
+      transition: width 0.1s linear;
+    }
+
+    .time {
+      font-size: 13px;
+      color: #aaa;
+      min-width: 90px;
+      text-align: right;
+    }
+
+.photobooth {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 25px 20px 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .photo-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .photo {
+      width: 100%;
+      border: 12px solid #f8f8f8;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bottom-text {
+      font-family: 'Playfair Display', 'Georgia', serif;
+      color: #2c2c2c;
+    }
+
+    .names {
+      font-size: 42px;
+      font-style: italic;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .date {
+      font-size: 18px;
+      letter-spacing: 3px;
+      color: #555;
+    }
+
+    /* Optional subtle decoration */
+    .photobooth::before {
+      content: "❤︎⁠";
+      display: block;
+      text-align: center;
+      font-size: 28px;
+      color: #b22234;
+      margin-bottom: 15px;
+      opacity: 0.7;
+    }
+
+/* Main Love Letter Section - Light Pink */
+    .section1 {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 60px 20px;
+    }
+
+    .envelope {
+      width: 100%;
+      max-width: 620px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25);
+      padding: 50px 60px;
+      border: 8px solid #ffe4f0;
+      position: relative;
+      z-index: 10;
+      box-sizing: border-box;
+    }
+
+    .header {
+      text-align: left;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      color: #ff69b4;
+      font-size: 2.5rem;
+      margin: 0 0 10px 0;
+    }
+
+    .letter {
+      line-height: 1.9;
+      color: #5a2a3a;
+      font-size: 1.15rem;
+      text-align: justify;
+    }
+
+    .signature {
+      margin-top: 50px;
+      text-align: right;
+      font-family: 'Playfair Display', serif;
+      color: #ff69b4;
+      font-size: 1.2rem;
+    }
+
+/* Responsive Design for Section1 */
+@media (max-width: 768px) {
+  .section1 {
+    padding: 40px 15px;
+    min-height: auto;
+  }
+
+  .envelope {
+    padding: 30px 25px;
+    border-radius: 15px;
+    border-width: 6px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .letter {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .signature {
+    margin-top: 30px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section1 {
+    padding: 30px 10px;
+  }
+
+  .envelope {
+    padding: 25px 20px;
+    border-radius: 12px;
+    border-width: 4px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .letter {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .signature {
+    margin-top: 25px;
+    font-size: 1rem;
+  }
+}
